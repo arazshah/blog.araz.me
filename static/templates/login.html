@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% set active = 'login' %}
+
+{% block page %}login{% endblock %}
+{% block title %}login — araz@blog{% endblock %}
+{% block wintitle %}/dev/tty1 — login{% endblock %}
+{% block footpath %}~{% endblock %}
+{% block mode %}AUTH{% endblock %}
+{% block statusfile %}/etc/shadow{% endblock %}
+{% block statusinfo %}secure shell{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+
+  <pre class="login-art">    _                 _     _
+   /_\  _ __ __ _ ___| |   (_)_ _ _  ___ __
+  / _ \| '__/ _` |_  / |   | | ' \ || \ \ /
+ /_/ \_\_|  \__,_/___|_|___|_|_||_\_,_/_\_\
+                      |_____|</pre>
+
+  <ul class="boot" style="margin-bottom:18px;">
+    <li>Araz Linux 6.9.4-araz (tty1)</li>
+    <li>Reached target Multi-User System</li>
+    <li class="warn">Authentication required for /admin</li>
+  </ul>
+
+  {% if request.query_params.get('error') %}
+  <div class="alert alert--err">
+    <span class="alert__tag">[FAIL]</span>
+    <span>Login incorrect — authentication failure for user <b>root</b>. Access denied.</span>
+  </div>
+  {% endif %}
+
+  <div class="panel login-box">
+    <div class="panel__bar">
+      <span class="panel__title">sudo su — authentication</span>
+      <span class="panel__meta">pam_unix(sudo:auth)</span>
+    </div>
+    <div class="panel__body">
+
+      <div class="tty-line">blog.araz.me login: <b>root</b></div>
+      <div class="tty-line comment">Password will not be echoed. Attempts are logged.</div>
+
+      <form action="/admin/login" method="post" autocomplete="off">
+        <div class="pw-field">
+          <span>[sudo] password for root:</span>
+          <input type="password" name="password" required autofocus placeholder="••••••••">
+        </div>
+
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="submit" class="btn btn--primary">authenticate</button>
+          <a href="/" class="btn">exit</a>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <p class="out comment" style="margin-top:16px;">
+    Session cookie is HttpOnly. Credentials are read from environment (.env → ADMIN_PASSWORD).
+  </p>
+
+</div>
+{% endblock %}

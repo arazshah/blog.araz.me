@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+blog.db
+blog.db-journal
+.pytest_cache/
+.vscode/
+.idea/
+*.log

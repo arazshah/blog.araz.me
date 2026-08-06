@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% set active = 'about' %}
+
+{% block page %}about{% endblock %}
+{% block title %}araz@blog:~/about — About the Author{% endblock %}
+{% block description %}Araz Shahkarami — Senior Software & Geospatial AI Engineer. Python, FastAPI, GIS, smart traffic systems and open-source.{% endblock %}
+{% block wintitle %}~/about{% endblock %}
+{% block footpath %}~/about{% endblock %}
+{% block statusfile %}about.md{% endblock %}
+{% block statusinfo %}bio loaded{% endblock %}
+
+{% block content %}
+
+<div class="prompt">
+  <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span><span class="cmd">whoami</span>
+</div>
+
+<!-- neofetch identity -->
+<div class="neofetch">
+  <pre class="neofetch__art">     _    ____      _     _____
+    / \  |  _ \    / \   |__  /
+   / _ \ | |_) |  / _ \    / /
+  / ___ \|  _ <  / ___ \  / /_
+ /_/   \_\_| \_\/_/   \_\/____|
+
+<span class="sub">   &gt;_ engineering  ·  notes  ·  code</span></pre>
+
+  <div>
+    <div class="nf-head">araz<span>@</span>blog.araz.me</div>
+    <div class="nf-rule">──────────────────────────────</div>
+    <ul class="nf-list">
+      <li><span class="nf-key">Host</span>       <span class="nf-val">Araz Shahkarami — Senior Software &amp; Geospatial AI Engineer</span></li>
+      <li><span class="nf-key">Uptime</span>     <span class="nf-val">13+ years in GIS, remote sensing &amp; software engineering</span></li>
+      <li><span class="nf-key">Location</span>   <span class="nf-val">Tehran / Urmia, Iran</span></li>
+      <li><span class="nf-key">Shell</span>      <span class="nf-val">Python 3.12 · FastAPI · NestJS · TypeScript</span></li>
+      <li><span class="nf-key">Kernel</span>     <span class="nf-val">Linux · Docker · Nginx · PostgreSQL/PostGIS</span></li>
+      <li><span class="nf-key">Focus</span>      <span class="nf-val">Geospatial AI · Smart Traffic · Backend Architecture</span></li>
+      <li><span class="nf-key">Languages</span>  <span class="nf-val">Turkish · Persian · English</span></li>
+      <li><span class="nf-key">Contact</span>    <span class="nf-val"><a href="mailto:mail@araz.me">mail@araz.me</a> · <a href="https://araz.me" target="_blank" rel="noopener">araz.me</a> · <a href="https://github.com/arazshah" target="_blank" rel="noopener">github/arazshah</a></span></li>
+      <li><span class="nf-key">Motto</span>      <span class="nf-val">Open source, open data, reproducible systems — OSGeo enthusiast.</span></li>
+    </ul>
+    <div class="nf-colors">
+      <i style="background:#06090c"></i><i style="background:#ff6b63"></i><i style="background:#3df08c"></i>
+      <i style="background:#ffcf6b"></i><i style="background:#79b8ff"></i><i style="background:#cba6f7"></i>
+      <i style="background:#5ad6e0"></i><i style="background:#eaf2f8"></i>
+    </div>
+  </div>
+</div>
+
+<hr class="hr">
+
+<!-- skills -->
+<div class="prompt">
+  <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span><span class="cmd">cat skills.json</span>
+</div>
+
+<div class="panel">
+  <div class="panel__bar">
+    <span class="panel__title">skills.json</span>
+    <span class="panel__meta">6 groups</span>
+  </div>
+  <div class="panel__body">
+
+    <p class="label">Backend &amp; APIs</p>
+    <div class="chips" style="margin-bottom:16px;">
+      <span class="chip">python</span><span class="chip">fastapi</span><span class="chip">nestjs</span>
+      <span class="chip">node.js</span><span class="chip">rest-apis</span>
+    </div>
+
+    <p class="label">Frontend</p>
+    <div class="chips" style="margin-bottom:16px;">
+      <span class="chip">typescript</span><span class="chip">react</span><span class="chip">next.js</span>
+    </div>
+
+    <p class="label">Infrastructure</p>
+    <div class="chips" style="margin-bottom:16px;">
+      <span class="chip">docker</span><span class="chip">nginx</span><span class="chip">linux</span>
+      <span class="chip">postgresql</span>
+    </div>
+
+    <p class="label">Geospatial &amp; AI</p>
+    <div class="chips" style="margin-bottom:16px;">
+      <span class="chip">postgis</span><span class="chip">gis</span><span class="chip">remote-sensing</span>
+      <span class="chip">machine-learning</span><span class="chip">sumo</span>
+    </div>
+
+  </div>
+</div>
+
+<hr class="hr">
+
+<!-- projects -->
+<div class="prompt">
+  <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span><span class="cmd">ls <span class="flag">-la</span> ~/projects</span>
+</div>
+
+<div class="admin-grid" style="margin-bottom:8px;">
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">geoChat-v2-core</span>
+      <span class="panel__meta">AI · GIS</span>
+    </div>
+    <div class="panel__body">
+      <p class="out out--fg" style="margin:0;">
+        AI-powered geospatial query & analysis engine — natural-language interface over spatial data.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">bookane.ir</span>
+      <span class="panel__meta">Founder</span>
+    </div>
+    <div class="panel__body">
+      <p class="out out--fg" style="margin:0;">
+        Independent platform I founded and maintain — full-stack build from architecture to deployment.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">Smart Traffic Systems</span>
+      <span class="panel__meta">Simulation</span>
+    </div>
+    <div class="panel__body">
+      <p class="out out--fg" style="margin:0;">
+        Traffic simulation & signal-optimization work using SUMO, OSM network data and custom tooling.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">Urban Green Space Management</span>
+      <span class="panel__meta">GIS</span>
+    </div>
+    <div class="panel__body">
+      <p class="out out--fg" style="margin:0;">
+        GIS-based system for planning and managing municipal green spaces.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">Urmia Lake Fish-Farming Planning</span>
+      <span class="panel__meta">Geospatial AI</span>
+    </div>
+    <div class="panel__body">
+      <p class="out out--fg" style="margin:0;">
+        Spatial analysis and site-suitability modeling for aquaculture planning around Urmia Lake.
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">Air Pollution Analysis</span>
+      <span class="panel__meta">Remote Sensing</span>
+    </div>
+    <div class="panel__body">
+      <p class="out out--fg" style="margin:0;">
+        Remote-sensing based air-quality analysis and mapping.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<hr class="hr">
+
+<!-- contact -->
+<div class="prompt">
+  <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span><span class="cmd">cat contact.txt</span>
+</div>
+
+<div class="btn-row" style="margin-bottom:10px;">
+  <a href="mailto:mail@araz.me" class="btn btn--primary btn--sm">mail@araz.me</a>
+  <a href="https://araz.me" target="_blank" rel="noopener" class="btn btn--sm">araz.me</a>
+  <a href="https://github.com/arazshah" target="_blank" rel="noopener" class="btn btn--sm">github/arazshah</a>
+  <a href="https://www.linkedin.com/in/araz-shahkarami" target="_blank" rel="noopener" class="btn btn--sm">linkedin</a>
+</div>
+
+{% endblock %}

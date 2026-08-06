@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% set active = 'edit' %}
+
+{% block page %}edit{% endblock %}
+{% block title %}vim {{ post['slug'] }}.md — root@blog{% endblock %}
+{% block wintitle %}vim /root/posts/{{ post['slug'] }}.md{% endblock %}
+{% block footpath %}/root/posts{% endblock %}
+{% block mode %}INSERT{% endblock %}
+{% block statusfile %}{{ post['slug'] }}.md [+]{% endblock %}
+{% block statusinfo %}id #{{ post['id'] }} · editing{% endblock %}
+
+{% block content %}
+
+<div class="prompt">
+  <span class="ps1-user" style="color:var(--red);">root</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">/admin</span><span class="ps1-sign">#</span><span class="cmd">vim <span class="arg">posts/{{ post['slug'] }}.md</span></span>
+</div>
+
+<div class="alert alert--info">
+  <span class="alert__tag">[INFO]</span>
+  <span>
+    Editing post <b>#{{ post['id'] }}</b>. Changing the title regenerates the slug —
+    old URL <code class="inline-code">/posts/{{ post['slug'] }}</code> will no longer resolve.
+  </span>
+</div>
+
+<form action="/admin/posts/edit/{{ post['id'] }}" method="post" class="form">
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">metadata</span>
+      <span class="panel__meta">front-matter</span>
+    </div>
+    <div class="panel__body">
+
+      <div class="field">
+        <label class="label" for="title">title <span class="req">*</span></label>
+        <input class="input" type="text" id="title" name="title" required value="{{ post['title'] }}">
+        <span class="hint">current slug: /posts/{{ post['slug'] }}</span>
+      </div>
+
+      <div class="field" style="margin-top:16px;">
+        <label class="label" for="category">category <span class="req">*</span></label>
+        <select class="select" id="category" name="category" required>
+          {% set cats = ['Python','FastAPI','AI & Machine Learning','Traffic Systems','Linux & DevOps','System Architecture','Geospatial AI'] %}
+          {% for c in cats %}
+          <option value="{{ c }}" {% if post['category'] == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+          {% if post['category'] and post['category'] not in cats %}
+          <option value="{{ post['category'] }}" selected>{{ post['category'] }} (custom)</option>
+          {% endif %}
+        </select>
+      </div>
+
+      <div class="field" style="margin-top:16px;">
+        <label class="label" for="tags">tags <span class="req">*</span></label>
+        <input class="input" type="text" id="tags" name="tags" required value="{{ post['tags'] or '' }}">
+        <span class="hint">comma-separated lowercase, e.g. python, fastapi, gis</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">ascii_art — banner buffer</span>
+      <span class="panel__meta">monospace · pre</span>
+    </div>
+    <div class="panel__body">
+      <div class="field">
+        <label class="label" for="ascii_art">ascii banner</label>
+        <textarea class="textarea textarea--ascii" id="ascii_art" name="ascii_art" spellcheck="false">{{ post['ascii_art'] or '' }}</textarea>
+        <span class="hint">5–8 lines, max ~50 chars wide — rendered at the top of the post</span>
+      </div>
+
+      <div class="panel__bar" style="margin-top:14px;border:1px solid var(--border);border-radius:6px 6px 0 0;">
+        <span class="panel__title">live preview</span>
+      </div>
+      <div style="border:1px solid var(--border);border-top:0;border-radius:0 0 6px 6px;padding:14px;background:#0a1218;overflow-x:auto;">
+        <pre id="ascii-preview" style="margin:0;color:var(--green);font-size:.76rem;line-height:1.18;text-shadow:var(--glow);">{{ post['ascii_art'] or '' }}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">content — markdown buffer</span>
+      <span class="panel__meta"><span id="charcount">0</span> chars</span>
+    </div>
+    <div class="panel__body">
+      <div class="field">
+        <label class="label" for="content">body <span class="req">*</span></label>
+        <textarea class="textarea textarea--content" id="content" name="content" required spellcheck="false">{{ post['content'] }}</textarea>
+        <span class="hint">markdown supported: # headings, **bold**, `code`, ```fenced blocks```, tables, lists</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row" style="margin-top:4px;">
+    <button type="submit" class="btn btn--primary">:wq — save &amp; quit</button>
+    <a href="/admin" class="btn">:q! — discard</a>
+    <a href="/posts/{{ post['slug'] }}" target="_blank" class="btn">preview live</a>
+  </div>
+
+</form>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var ta = document.getElementById('ascii_art');
+  var pv = document.getElementById('ascii-preview');
+  if (ta && pv) ta.addEventListener('input', function () { pv.textContent = ta.value; });
+
+  var body = document.getElementById('content');
+  var cc   = document.getElementById('charcount');
+  if (body && cc) {
+    var upd = function () { cc.textContent = body.value.length; };
+    body.addEventListener('input', upd); upd();
+  }
+
+  // Ctrl+S / Cmd+S → submit (vim muscle memory friendly)
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      document.querySelector('form.form').submit();
+    }
+  });
+
+  // Tab inserts 4 spaces inside textareas
+  document.querySelectorAll('textarea').forEach(function (t) {
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      e.preventDefault();
+      var s = t.selectionStart, en = t.selectionEnd;
+      t.value = t.value.slice(0, s) + '    ' + t.value.slice(en);
+      t.selectionStart = t.selectionEnd = s + 4;
+    });
+  });
+})();
+</script>
+{% endblock %}

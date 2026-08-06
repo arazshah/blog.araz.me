@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% set active = 'admin' %}
+
+{% block page %}admin{% endblock %}
+{% block title %}root@blog:/admin{% endblock %}
+{% block wintitle %}/root/admin — zsh{% endblock %}
+{% block footpath %}/root/admin{% endblock %}
+{% block mode %}ROOT{% endblock %}
+{% block statusfile %}admin.panel{% endblock %}
+{% block statusinfo %}{{ posts|length }} posts · {{ subscribers|length }} subs{% endblock %}
+
+{% block content %}
+
+<div class="prompt">
+  <span class="ps1-user" style="color:var(--red);">root</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">/admin</span><span class="ps1-sign">#</span><span class="cmd">systemctl status blog.service</span>
+</div>
+
+<ul class="boot">
+  <li>blog.service — Araz Blog Engine (FastAPI/uvicorn)</li>
+  <li>Loaded: loaded (/etc/systemd/system/blog.service; enabled)</li>
+  <li>Active: <b>active (running)</b> — database: blog.db (SQLite)</li>
+</ul>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat__k">Published posts</div>
+    <div class="stat__v">{{ posts|length }}</div>
+  </div>
+  <div class="stat stat--cyan">
+    <div class="stat__k">Subscribers</div>
+    <div class="stat__v">{{ subscribers|length }}</div>
+  </div>
+  <div class="stat stat--yellow">
+    <div class="stat__k">Engine</div>
+    <div class="stat__v" style="font-size:.95rem;">AvalAI · LLM</div>
+  </div>
+  <div class="stat stat--magenta">
+    <div class="stat__k">Session</div>
+    <div class="stat__v" style="font-size:.95rem;">root (authed)</div>
+  </div>
+</div>
+
+<hr class="hr">
+
+<!-- ── flash messages (بگذار درست بعد از boot list) ─────────── -->
+{% if request.query_params.get('ok') %}
+<div class="alert alert--ok">
+  <span class="alert__tag">[ OK ]</span><span>{{ request.query_params.get('ok') }}</span>
+</div>
+{% endif %}
+{% if request.query_params.get('error') %}
+<div class="alert alert--err">
+  <span class="alert__tag">[FAIL]</span><span>{{ request.query_params.get('error') }}</span>
+</div>
+{% endif %}
+
+
+<!-- ── LLM generator ─────────────────────────────────────────── -->
+<div class="prompt">
+  <span class="ps1-user" style="color:var(--red);">root</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">/admin</span><span class="ps1-sign">#</span><span class="cmd">llm-writer <span class="flag">--topic</span> <span class="str">"&lt;your subject&gt;"</span> <span class="flag">--from-notes</span></span>
+</div>
+
+<div class="panel panel--accent">
+  <div class="panel__bar">
+    <span class="panel__title">llm-writer.daemon — briefing</span>
+    <span class="panel__meta">POST /admin/generate-llm</span>
+  </div>
+  <div class="panel__body">
+
+    <p class="out">
+      Describe <b>exactly</b> what the article must be about. Optionally paste notes, an outline,
+      logs, a code snippet or a draft — the model will build the post <i>on top of that material</i>.
+    </p>
+
+    <form action="/admin/generate-llm" method="post" id="gen-form" class="form" style="margin-top:16px;">
+
+      <!-- topic -->
+      <div class="field">
+        <label class="label" for="topic">--topic <span class="req">*</span></label>
+        <input class="input" type="text" id="topic" name="topic" required maxlength="300"
+               placeholder='e.g. "Optimising PostGIS spatial joins for 10M+ GPS traffic points"'>
+        <span class="hint">One sentence. Be specific — this is the ONLY subject the model may write about.</span>
+      </div>
+
+      <!-- brief -->
+      <div class="field" style="margin-top:18px;">
+        <label class="label" for="brief">--from-notes <span class="opt">(optional)</span></label>
+        <textarea class="textarea textarea--content" id="brief" name="brief" spellcheck="false"
+                  placeholder="Paste your outline, raw notes, benchmark numbers, error logs, config or existing code here.&#10;&#10;The model must respect these facts and expand them into a full article."></textarea>
+        <span class="hint"><span id="brief-count">0</span> / 12000 chars — leave empty to let the model research the topic on its own knowledge.</span>
+      </div>
+
+      <hr class="hr" style="margin:22px 0 18px;">
+
+      <!-- options grid -->
+      <div class="grid-2">
+
+        <div class="field">
+          <label class="label" for="gen-category">--category</label>
+          <select class="select" id="gen-category" name="category">
+            <option value="auto" selected>auto — let the LLM decide</option>
+            {% for c in ['Python','FastAPI','AI & Machine Learning','Traffic Systems','Linux & DevOps','System Architecture','Geospatial AI','Databases','Web Development'] %}
+            <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="tags_hint">--tags <span class="opt">(hints)</span></label>
+          <input class="input" type="text" id="tags_hint" name="tags_hint"
+                 placeholder="postgis, indexing, performance">
+        </div>
+
+        <div class="field">
+          <label class="label" for="tone">--style</label>
+          <select class="select" id="tone" name="tone">
+            <option value="tutorial" selected>hands-on tutorial</option>
+            <option value="deepdive">technical deep dive</option>
+            <option value="architecture">architecture / design note</option>
+            <option value="casestudy">real-world case study</option>
+            <option value="comparison">comparison / benchmark</option>
+            <option value="quicktip">quick tip</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="length">--length</label>
+          <select class="select" id="length" name="length">
+            <option value="short">short — ~700 words</option>
+            <option value="medium" selected>medium — ~1300 words</option>
+            <option value="long">long — ~2100 words</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="audience">--audience</label>
+          <select class="select" id="audience" name="audience">
+            <option value="junior">junior devs</option>
+            <option value="mid" selected>mid-level engineers</option>
+            <option value="senior">senior / architects</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="model">--model</label>
+          <input class="input" type="text" id="model" name="model"
+                 value="{{ default_model }}" placeholder="gpt-4o-mini">
+          <span class="hint">overrides AI_MODEL from .env for this run only</span>
+        </div>
+
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label class="check">
+          <input type="checkbox" name="include_code" checked>
+          <span>--with-code &nbsp;<i>force at least 3 runnable code snippets</i></span>
+        </label>
+        <label class="check" style="margin-top:8px;">
+          <input type="radio" name="action" value="review" checked>
+          <span>--review &nbsp;<i>open the editor after generation (recommended)</i></span>
+        </label>
+        <label class="check" style="margin-top:6px;">
+          <input type="radio" name="action" value="publish">
+          <span>--publish &nbsp;<i>commit straight to the blog</i></span>
+        </label>
+      </div>
+
+      <div class="btn-row" style="margin-top:20px;">
+        <button type="submit" class="btn btn--primary">▶ execute generation</button>
+        <button type="reset" class="btn">clear</button>
+        <span class="out comment" style="margin:0;">runtime ≈ 20–60s depending on length</span>
+      </div>
+
+    </form>
+
+    <div class="runbox" id="runbox">
+      <span class="spinner"></span>
+      <span>writing about “<b id="run-topic">…</b>” — <span id="run-timer">0</span>s elapsed. Do not close this tab.</span>
+    </div>
+
+  </div>
+</div>
+
+<hr class="hr">
+
+<!-- ── posts table ───────────────────────────────────────────── -->
+<div class="prompt">
+  <span class="ps1-user" style="color:var(--red);">root</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">/admin</span><span class="ps1-sign">#</span><span class="cmd">sqlite3 blog.db <span class="str">"SELECT * FROM posts ORDER BY id DESC;"</span></span>
+</div>
+
+<div class="panel">
+  <div class="panel__bar">
+    <span class="panel__title">posts</span>
+    <span class="panel__meta">{{ posts|length }} row(s)</span>
+  </div>
+  <div class="panel__body" style="padding:0;">
+    {% if posts %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>id</th>
+            <th>title / slug</th>
+            <th>category</th>
+            <th>tags</th>
+            <th>created</th>
+            <th style="text-align:right;">actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for post in posts %}
+          <tr>
+            <td class="col-id">{{ post['id'] }}</td>
+            <td>
+              <a href="/posts/{{ post['slug'] }}" class="tlink" target="_blank">{{ post['title'] }}</a>
+              <span class="slug">/posts/{{ post['slug'] }}</span>
+            </td>
+            <td><span class="chip chip--cat">{{ post['category'] or 'none' }}</span></td>
+            <td style="color:var(--dim);font-size:.74rem;">{{ post['tags'] or '—' }}</td>
+            <td class="col-date">{{ post['created_at'] }}</td>
+            <td class="col-act">
+              <a href="/posts/{{ post['slug'] }}" target="_blank" class="btn btn--sm">view</a>
+              <a href="/admin/posts/edit/{{ post['id'] }}" class="btn btn--sm">edit</a>
+              <form action="/admin/posts/delete/{{ post['id'] }}" method="post" class="inline-form"
+                    data-confirm="rm -f post #{{ post['id'] }} — this cannot be undone. Continue?">
+                <button type="submit" class="btn btn--sm btn--danger">rm</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty" style="border:0;">
+      <div class="empty__msg">sqlite&gt; 0 rows returned</div>
+      <div class="empty__hint">Run the generator above to create the first article.</div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── subscribers ───────────────────────────────────────────── -->
+<div class="prompt">
+  <span class="ps1-user" style="color:var(--red);">root</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">/admin</span><span class="ps1-sign">#</span><span class="cmd">cat <span class="arg">subscribers.list</span></span>
+</div>
+
+<div class="panel">
+  <div class="panel__bar">
+    <span class="panel__title">subscribers</span>
+    <span class="panel__meta">{{ subscribers|length }} entr(ies)</span>
+  </div>
+  <div class="panel__body">
+    {% if subscribers %}
+    <ul class="sub-list">
+      {% for s in subscribers %}
+      <li>
+        <span class="idx">{{ '%03d' % loop.index }}</span>
+        <span class="mail">{{ s['email'] }}</span>
+        <span class="when">{{ s['subscribed_at'] }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="btn-row" style="margin-top:16px;">
+      <button type="button" class="btn btn--sm"
+        data-copy="{% for s in subscribers %}{{ s['email'] }}{% if not loop.last %}, {% endif %}{% endfor %}">
+        copy all emails
+      </button>
+      <a class="btn btn--sm"
+         href="mailto:blog@araz.me?bcc={% for s in subscribers %}{{ s['email'] }}{% if not loop.last %},{% endif %}{% endfor %}&subject=New post on blog.araz.me">
+        compose broadcast
+      </a>
+    </div>
+    {% else %}
+    <p class="out comment">no subscribers yet — the list is empty.</p>
+    {% endif %}
+  </div>
+</div>
+
+<hr class="hr">
+
+<div class="btn-row">
+  <a href="/" class="btn">◂ back to blog</a>
+  <a href="/admin/logout" class="btn btn--danger">logout / exit shell</a>
+</div>
+
+{% endblock %}

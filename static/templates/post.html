@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% set active = 'post' %}
+
+{% block page %}post{% endblock %}
+{% block title %}{{ post['title'] }} — araz@blog{% endblock %}
+{% block description %}{{ post['content']|striptags|replace('#','')|truncate(150, True, '…') }}{% endblock %}
+{% block wintitle %}~/posts/{{ post['slug'] }}{% endblock %}
+{% block footpath %}~/posts{% endblock %}
+{% block mode %}READ{% endblock %}
+{% block statusfile %}{{ post['slug'] }}.md{% endblock %}
+{% block statusinfo %}{{ post['read_time'] or '5 min read' }} · {{ post['category'] or 'uncategorized' }}{% endblock %}
+
+{% block head_extra %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ post['title'] }}">
+<meta property="og:site_name" content="blog.araz.me">
+{% endblock %}
+
+{% block content %}
+
+<div class="prompt">
+  <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">~/posts</span><span class="ps1-sign">$</span><span class="cmd">cat <span class="arg">{{ post['slug'] }}.md</span></span>
+</div>
+
+<article>
+
+  <!-- header -->
+  <header class="article__head">
+    {% if post['ascii_art'] %}
+    <div class="article__banner"><pre>{{ post['ascii_art'] }}</pre></div>
+    {% endif %}
+
+    <div class="article__headmain">
+      <h1 class="article__title">{{ post['title'] }}</h1>
+
+      <div class="chips" style="margin-bottom:6px;">
+        {% if post['category'] %}
+        <a href="/?category={{ post['category'] }}" class="chip chip--cat">{{ post['category'] }}</a>
+        {% endif %}
+        {% for tag in (post['tags'] or '').split(',') %}
+          {% if tag.strip() %}
+          <a href="/?search={{ tag.strip() }}" class="chip">{{ tag.strip() }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="article__meta">
+        <span><b>author</b> <i>{{ post['author'] }}</i></span>
+        <span><b>date</b> <i>{{ post['created_at'] }}</i></span>
+        <span><b>read</b> <i>{{ post['read_time'] or '5 min read' }}</i></span>
+        <span><b>inode</b> <i>#{{ '%06d' % post['id'] }}</i></span>
+        <span><b>perm</b> <i>-rw-r--r--</i></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- share toolbar -->
+  <div class="toolbar">
+    <span class="toolbar__label">share:</span>
+    <code class="toolbar__url" data-url-text>{{ request.url }}</code>
+    <button type="button" class="btn btn--sm" data-copy-url>copy link</button>
+    <a class="btn btn--sm"
+       href="https://t.me/share/url?url={{ request.url }}&text={{ post['title']|urlencode }}"
+       target="_blank" rel="noopener">telegram</a>
+    <a class="btn btn--sm"
+       href="https://twitter.com/intent/tweet?url={{ request.url }}&text={{ post['title']|urlencode }}"
+       target="_blank" rel="noopener">x/twitter</a>
+    <a class="btn btn--sm"
+       href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.url }}"
+       target="_blank" rel="noopener">linkedin</a>
+    <a class="btn btn--sm"
+       href="mailto:?subject={{ post['title']|urlencode }}&body={{ request.url }}">mail</a>
+  </div>
+
+  <!-- rendered content -->
+  <div class="panel">
+    <div class="panel__bar">
+      <span class="panel__title">less {{ post['slug'] }}.md</span>
+      <span class="panel__meta">markdown · utf-8</span>
+    </div>
+    <div class="panel__body">
+      <div data-md style="white-space:pre-wrap;">{{ post['content'] }}</div>
+    </div>
+  </div>
+
+  <!-- eof -->
+  <p class="out comment" style="text-align:center;margin:26px 0 0;">
+    ── EOF ── end of {{ post['slug'] }}.md ──
+  </p>
+
+</article>
+
+<!-- navigation -->
+<div class="post-nav">
+  <a href="/" class="btn">cd ..</a>
+  <a href="/?category={{ post['category'] }}" class="btn">ls ./{{ post['category'] or 'all' }}</a>
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth']);return false;" class="btn">gg</a>
+</div>
+
+<hr class="hr">
+
+<!-- subscribe -->
+<div class="prompt">
+  <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span class="ps1-sep">:</span><span class="ps1-path">~</span><span class="ps1-sign">$</span><span class="cmd">subscribe <span class="flag">--newsletter</span></span>
+</div>
+
+<div class="panel panel--accent">
+  <div class="panel__bar">
+    <span class="panel__title">newsletter.service</span>
+    <span class="panel__meta">enabled</span>
+  </div>
+  <div class="panel__body">
+    <p class="out">Liked this post? Get the next one in your inbox.</p>
+    <form action="/subscribe" method="post" class="cmdline" style="margin-top:12px;">
+      <span class="cmdline__ps">❯</span>
+      <span class="cmdline__label">email:</span>
+      <input type="email" name="email" required placeholder="you@example.com">
+      <button type="submit" class="btn btn--primary btn--sm">subscribe</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

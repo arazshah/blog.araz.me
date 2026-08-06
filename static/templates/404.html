@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block page %}error{% endblock %}
+{% block title %}404 — segmentation fault{% endblock %}
+{% block wintitle %}~/void{% endblock %}
+{% block mode %}ERROR{% endblock %}
+{% block statusfile %}/dev/null{% endblock %}
+{% block content %}
+<div class="empty" style="margin-top:30px;">
+<pre> _  _    ___  _  _
+| || |  / _ \| || |
+| || |_| | | | || |_
+|__   _| |_| |__   _|
+   |_|  \___/   |_|</pre>
+  <div class="empty__msg">bash: {{ request.url.path }}: No such file or directory</div>
+  <div class="empty__hint">{{ detail or 'The requested resource does not exist on this node.' }}</div>
+  <div class="btn-row" style="justify-content:center;margin-top:20px;">
+    <a href="/" class="btn btn--primary">cd ~</a>
+  </div>
+</div>
+{% endblock %}

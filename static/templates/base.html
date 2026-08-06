@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#06090c">
+  <title>{% block title %}araz@blog{% endblock %}</title>
+  <meta name="description"
+    content="{% block description %}Engineering notes on Python, FastAPI, AI, Geospatial systems, smart traffic and Linux architecture — by Araz Shahkarami.{% endblock %}">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230b1015'/><text y='68' x='16' font-size='54' font-family='monospace' fill='%233df08c'>&gt;_</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head_extra %}{% endblock %}
+</head>
+
+<body data-page="{% block page %}generic{% endblock %}">
+
+  <div class="crt"></div>
+  <div class="crt-vignette"></div>
+
+  <div class="tw">
+
+    <!-- ── titlebar ─────────────────────────────────────────────── -->
+    <div class="tw__titlebar">
+      <div class="dots">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+      </div>
+      <div class="tw__title">
+        <b>araz@blog</b>: {% block wintitle %}~{% endblock %} — bash — 132×42
+      </div>
+      <div class="tw__winmeta">tty1</div>
+    </div>
+
+    <!-- ── tabs ─────────────────────────────────────────────────── -->
+    <nav class="tw__tabs">
+      <a href="/" class="tab {% if active == 'home' %}is-active{% endif %}">
+        <span class="tab__idx">1:</span> ~/blog
+      </a>
+      <a href="/about" class="tab {% if active == 'about' %}is-active{% endif %}">
+        <span class="tab__idx">2:</span> ~/about
+      </a>
+      <a href="/?category=Python" class="tab {% if active == 'cat' %}is-active{% endif %}">
+        <span class="tab__idx">3:</span> ~/categories
+      </a>
+      {% if active == 'post' %}
+      <a href="#" class="tab is-active"><span class="tab__idx">4:</span> ~/reading</a>
+      {% endif %}
+      {% if active in ['admin', 'edit'] %}
+      <a href="/admin" class="tab {% if active == 'admin' %}is-active{% endif %}">
+        <span class="tab__idx">5:</span> ~/root
+      </a>
+      <a href="/admin/logout" class="tab tab--right tab--danger">exit ⏻</a>
+      {% else %}
+      <a href="/admin" class="tab tab--right">◈ sudo su</a>
+      {% endif %}
+    </nav>
+
+    <!-- ── body ─────────────────────────────────────────────────── -->
+    <main class="tw__body">
+      {% block content %}{% endblock %}
+
+      <div class="footer-prompt">
+        <div class="prompt">
+          <span class="ps1-user">araz</span><span class="ps1-at">@</span><span class="ps1-host">blog</span><span
+            class="ps1-sep">:</span><span class="ps1-path">{% block footpath %}~{% endblock %}</span><span
+            class="ps1-sign">$</span><span class="cursor"></span>
+        </div>
+        <div class="sitefoot">
+          <span>© 2026 Araz Shahkarami</span>
+          <a href="/about">about</a>
+          <a href="https://github.com/arazshah" target="_blank" rel="noopener">github</a>
+          <a href="https://www.linkedin.com/in/araz-shahkarami" target="_blank" rel="noopener">linkedin</a>
+          <a href="mailto:blog@araz.me">blog@araz.me</a>
+          <span>keys: <code class="inline-code">/</code> search · <code class="inline-code">h</code> home · <code
+              class="inline-code">g/G</code> top/bottom</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- ── status bar (tmux/vim style) ──────────────────────────── -->
+    <div class="tw__status">
+      <span class="seg seg--mode">{% block mode %}NORMAL{% endblock %}</span>
+      <span class="seg seg--branch"> main</span>
+      <span class="seg seg--file">{% block statusfile %}index.html{% endblock %}</span>
+      <span class="seg seg--spacer"></span>
+      <span class="seg seg--info">{% block statusinfo %}utf-8 · unix{% endblock %}</span>
+      <span class="seg seg--info"><span id="scrollpct">Top</span></span>
+      <span class="seg seg--clock"><span id="clock">--:--:--</span></span>
+    </div>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>
